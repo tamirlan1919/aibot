@@ -27,6 +27,12 @@ class Settings(BaseSettings):
 
     log_level: str = 'INFO'
 
+    parse_limit: int = 20
+    parse_since_hours: int = 24
+    http_timeout: int = 15
+    dedup_ttl_days: int = 7
+
+
 
     @property
     def database_url(self):

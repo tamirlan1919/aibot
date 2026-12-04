@@ -1,7 +1,6 @@
 import re
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
-
 from app.models import PostStatus, SourceType
 
 
@@ -82,15 +81,22 @@ class NewsItemBase(BaseModel):
 
 
 class NewsItemCreate(NewsItemBase):
-    # id формирует парсер (например, хэш url или "<канал>:<id сообщения>").
+    # Стабильный идентификатор формирует парсер из адреса или id сообщения.
     id: str = Field(min_length=1)
+
+
 
 
 class NewsItemRead(NewsItemBase):
     model_config = ConfigDict(from_attributes=True)
-
     id: str
 
+
+class FetchResult(BaseModel):
+    source: str
+    found: int = Field(description='Сколько записей вернул парсер')
+    saved: int = Field(description='Сколько новых сохранили после дедупликации'
+                       )
 
 # ---------- Post ----------
 
