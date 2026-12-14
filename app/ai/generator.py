@@ -40,11 +40,11 @@ def build_prompt(news: NewsItemCreate, instruction: str | None = None) -> str:
     if instruction:
         safe = instruction.strip().replace("{", "{{").replace("}", "}}")
         template = safe + "\n\n" + USER_TEMPLATE.split('\n\n', 1)[1]
-        return template.format(
-            source=news.source,
-            title=news.title,
-            text=news.summary,
-        )
+    return template.format(
+        source=news.source,
+        title=news.title,
+        text=news.summary,
+    )
 
 #TODO clean_text()
 

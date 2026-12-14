@@ -86,5 +86,6 @@ class Post(Base):
         default=PostStatus.new,
         index=True,
     )
+    generated_text: Mapped[str | None] = mapped_column(Text)
 
     news: Mapped['NewsItem'] = relationship(back_populates='posts')

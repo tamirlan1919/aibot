@@ -31,5 +31,15 @@ async def _login() -> None:
         print(f'Вы вошли как {me.first_name}')
 
 
+async def connected_client() -> TelegramClient:
+    client = make_client()
+    await client.connect()
+    if not await client.is_user_authorized():
+        await client.disconnect()
+        raise TelegramNotConfigured('TG SESSION недействительна. Получите новую python -m app.telegram.bot')
+    return client
+
+
+
 if __name__ == '__main__':
     asyncio.run(_login())

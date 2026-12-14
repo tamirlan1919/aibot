@@ -35,6 +35,7 @@ celery_app.conf.update(
     # одну StringSession нельзя использовать из нескольких процессов сразу.
     task_routes={
         'collect_telegram': {'queue': 'collect_telegram'},
+        'publish_posts': {'queue': 'collect_telegram'},
     },
 
     beat_schedule={

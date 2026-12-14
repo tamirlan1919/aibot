@@ -165,3 +165,30 @@ class GenerateResponse(BaseModel):
     model: str
     prompt_token: int
     completion_tokens: int
+
+
+class PostNews(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: str
+    title: str
+    url: str | None
+    source: str
+
+
+class PostRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    news_id: str
+    generated_text: str | None = None
+    published_at: AwareDatetime | None
+    status: PostStatus
+    news: PostNews
+
+
+class LogEntry(BaseModel):
+    time: str
+    level: str
+    logger: str
+    message: str
+
